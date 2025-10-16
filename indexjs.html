@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Situação do aluno</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .aprovado { color: green; font-weight: bold; }
+    .recuperacao { color: orange; font-weight: bold; }
+    .reprovado { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Situação do aluno</h1>
+  <button id="botao">Entrar com as notas</button>
+  <p>Clique no botão acima para informar as notas do aluno.</p>
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById('botao').addEventListener('click', function () {
+      const nome = prompt("Qual é o nome do aluno?");
+      const n1 = parseFloat(prompt(`Primeira nota de ${nome}:`));
+      const n2 = parseFloat(prompt(`Segunda nota de ${nome}:`));
+      const media = (n1 + n2) / 2;
+      let situacao = '';
+      let classe = '';
+
+      if (media < 3) {
+        situacao = 'REPROVADO';
+        classe = 'reprovado';
+      } else if (media <= 6) {
+        situacao = 'RECUPERAÇÃO';
+        classe = 'recuperacao';
+      } else {
+        situacao = 'APROVADO';
+        classe = 'aprovado';
+      }
+
+      document.getElementById('resultado').innerHTML = `
+        <h2>Analisando a situação de ${nome}</h2>
+        <p>Com as notas ${n1} e ${n2}, a <strong>média é ${media.toFixed(2)}</strong></p>
+        <p>Com média ${media < 3 ? 'abaixo' : media <= 6 ? 'entre' : 'acima'} de ${media < 3 ? '3,0' : media <= 6 ? '3,0 e 6,0' : '6,0'}, o aluno está <span class="${classe}">${situacao}</span></p>
+      `;
+    });
+  </script>
+</body>
+</html>
